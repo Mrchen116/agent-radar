@@ -1,0 +1,89 @@
+candidate_schema:
+  required:
+    - date
+    - collected_at
+    - title
+    - source
+    - source_type
+    - url
+    - canonical_url
+    - published_at
+    - entities
+    - category
+    - tags
+    - heat
+    - fact
+    - relevance
+    - authority
+    - actionability
+    - final_score
+    - decision
+
+  source_type_values:
+    - official
+    - article
+    - github
+    - paper
+    - benchmark
+    - x
+    - hn
+    - reddit
+    - producthunt
+    - web
+
+  category_values:
+    - official_product_update
+    - article
+    - coding_agent_tool
+    - agent_infra_protocol
+    - research_paper
+    - benchmark_eval
+    - open_source_repo
+    - community_trend
+    - security_reliability
+    - product_market
+    - implementation_idea
+    - pricing_quota
+    - longform_analysis
+
+  tag_values:
+    - claude-code
+    - codex
+    - cursor
+    - opencode
+    - mcp
+    - skill
+    - tool-calling
+    - function-calling
+    - memory
+    - context-engineering
+    - rag
+    - multi-agent
+    - subagent
+    - harness
+    - workflow
+    - orchestration
+    - evaluation
+    - security
+    - browser-agent
+    - computer-use
+    - coding-agent
+    - changelog
+    - release
+    - article
+    - engineering
+    - research
+    - news
+    - blog
+    - trace-log
+    - swe-bench
+    - terminal-bench
+    - gaia
+    - prompt-injection
+    - sandbox
+    - permission
+    - product-ux
+    - pricing
+    - quota
+    - enterprise
+    - open-source

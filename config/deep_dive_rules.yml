@@ -1,0 +1,69 @@
+deep_dive:
+  triggers:
+    - name: hot_and_relevant
+      condition: "heat >= 80 AND relevance >= 60"
+
+    - name: official_core_update
+      condition: "source_type == official AND relevance >= 70"
+
+    - name: article_relevant
+      condition: "source_type == article AND relevance >= 75"
+
+    - name: strong_paper
+      condition: "type == paper AND authority >= 70 AND relevance >= 70"
+
+    - name: repo_activity_spike
+      condition: "type == github AND relevance >= 65 AND (stars_delta_24h >= 100 OR release_published == true)"
+
+    - name: s_tier_source
+      condition: "source_tier == S AND relevance >= 60"
+
+questions:
+  - 这到底是什么？
+  - 谁发布或谁在讨论？
+  - 一手证据是什么？
+  - 为什么今天有人讨论？
+  - 技术或产品上新在哪里？
+  - 社区热度与评价如何（用候选关键词在 community_feedback_platforms 上搜索）？
+  - 和我的 agent 产品/研究有什么关系？
+  - 我应该读、试用、跟踪、更新 topic/skill，还是忽略？
+
+fact_verification:
+  primary_sources:
+    - official_changelog
+    - official_release
+    - github_release
+    - product_docs
+    - paper_pdf
+    - benchmark_leaderboard
+    - repo_commit
+    - repo_pr
+    - repo_issue
+
+  supporting_sources:
+    - article
+    - company_blog
+    - engineering_post
+    - research_post
+
+  # 每日主动扫的社区发现源（有固定名单）
+  community_discovery:
+    config_key: community_discovery_sources
+    sources:
+      - x
+      - hacker_news
+
+  # 社区反馈：无源名单；对任意候选按关键词在下列平台搜索
+  community_feedback:
+    config_key: community_feedback_platforms
+    mode: keyword_search_on_demand
+    applies_to: all_candidates
+    platforms:
+      - x
+      - hacker_news
+      - reddit
+
+  rule: >
+    community_discovery is a daily fixed watchlist. community_feedback is ad-hoc
+    keyword search on named platforms for ANY candidate — not a second crawl list,
+    and not gated on discovery. Neither replaces primary sources.

@@ -1,0 +1,62 @@
+score:
+  formula: "relevance*0.30 + fact*0.25 + actionability*0.20 + authority*0.15 + heat*0.10"
+  weights:
+    relevance: 0.30
+    fact: 0.25
+    actionability: 0.20
+    authority: 0.15
+    heat: 0.10
+
+thresholds:
+  top5: 85
+  daily_include: 70
+  archive: 50
+  discard_below: 50
+
+decision_rules:
+  top5:
+    min_score: 85
+    requires:
+      - relevance >= 70
+      - fact >= 60 OR source_type == official OR source_type == github OR source_type == paper
+
+  daily:
+    min_score: 70
+
+  community_watch:
+    condition: "heat >= 75 AND fact < 70 AND relevance >= 60"
+
+  paper_watch:
+    condition: "type == paper AND relevance >= 65 AND (authority >= 70 OR artifact >= 70 OR heat >= 80)"
+
+special_rules:
+  official_core_tool_update:
+    include_even_if_heat_low: true
+    applies_to:
+      - Claude Code
+      - Codex
+      - Cursor
+      - OpenCode
+
+  article:
+    include_even_if_heat_low: false
+    category: article
+    note: 公司官方写作与独立工程向站点；不是产品更新
+
+  high_heat_without_primary_source:
+    include_section: community_watch
+    label: "社区信号，未验证"
+    do_not_state_as_fact: true
+
+  low_relevance_high_heat:
+    max_score: 60
+
+  paper_without_code_or_benchmark:
+    max_score_unless_authority_s: 72
+
+  weak_paper_filters:
+    archive_by_default:
+      - generic multi-agent framework without real tasks
+      - toy task only
+      - prompt-only tweak without benchmark
+      - no code/data/benchmark and weak relation to core interests

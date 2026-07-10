@@ -1,0 +1,169 @@
+# 官方产品：只盯四个 coding agent 产品线的 changelog / release / 产品 docs
+official_product_sources:
+  - name: Claude Code Changelog
+    url: https://code.claude.com/docs/en/changelog
+    tier: S
+    tags: [claude-code, coding-agent, official, changelog]
+
+  - name: Claude Code Releases
+    url: https://github.com/anthropics/claude-code/releases
+    atom: https://github.com/anthropics/claude-code/releases.atom
+    tier: S
+    tags: [claude-code, github, release]
+
+  - name: Anthropic Platform Release Notes
+    url: https://platform.claude.com/docs/en/release-notes/overview
+    tier: S
+    tags: [anthropic, claude-code, official, api]
+
+  - name: OpenAI Codex Changelog
+    url: https://developers.openai.com/codex/changelog
+    tier: S
+    tags: [codex, openai, official, changelog]
+
+  - name: OpenAI Codex Releases
+    url: https://github.com/openai/codex/releases
+    atom: https://github.com/openai/codex/releases.atom
+    tier: S
+    tags: [codex, github, release]
+
+  - name: Cursor Changelog
+    url: https://cursor.com/changelog
+    tier: S
+    tags: [cursor, coding-agent, changelog]
+
+  - name: OpenCode Changelog
+    url: https://opencode.ai/changelog
+    tier: S
+    tags: [opencode, coding-agent, changelog]
+
+# 文章（每日扫）：公司官方写作 + 独立工程向站点；都不是产品 changelog
+article_sources:
+  # 公司官方
+  - name: Anthropic News
+    url: https://www.anthropic.com/news
+    tier: S
+    tags: [anthropic, news, article, company]
+
+  - name: Anthropic Engineering
+    url: https://www.anthropic.com/engineering
+    tier: S
+    tags: [anthropic, engineering, article, company]
+
+  - name: Anthropic Research
+    url: https://www.anthropic.com/research
+    tier: S
+    tags: [anthropic, research, article, company]
+
+  - name: OpenAI Blog
+    url: https://openai.com/blog
+    tier: A
+    tags: [openai, blog, article, company]
+
+  - name: Cursor Blog
+    url: https://cursor.com/blog
+    tier: A
+    tags: [cursor, blog, article, company]
+
+  # 独立工程向（高信号；不加新闻摘要类 newsletter）
+  - name: Simon Willison
+    url: https://simonwillison.net/
+    tier: S
+    tags: [agentic-engineering, coding-agent, security, article, independent]
+
+  - name: Latent Space
+    url: https://www.latent.space/
+    tier: S
+    tags: [ai-engineering, agents, article, independent]
+
+# 默认只盯这些开源 repo；其余靠社区热度发现后再深挖，不默认扫
+github_repos:
+  # 开源产品镜像（与 official_product_sources 互补：changelog + 真实代码）
+  - repo: openai/codex
+    tier: S
+    tags: [codex, coding-agent, open-source-product]
+
+  - repo: anomalyco/opencode
+    tier: S
+    tags: [opencode, coding-agent, harness, open-source-product]
+
+  # 额外高兴趣开源项目
+  - repo: colbymchenry/codegraph
+    tier: S
+    tags: [codegraph, code-intelligence, mcp, coding-agent]
+
+  - repo: NousResearch/hermes-agent
+    tier: S
+    tags: [hermes-agent, coding-agent, memory, skills]
+
+  - repo: openclaw/openclaw
+    tier: S
+    tags: [openclaw, personal-agent, multi-agent, gateway]
+
+# ---------------------------------------------------------------------------
+# 社区发现：每天主动扫（有固定名单）
+# 社区反馈：不配源名单；对任意候选用其标题/关键词，在指定平台按需搜索
+# ---------------------------------------------------------------------------
+
+# 每日社区发现源（精简；不含官方账号——官方一手已在 official_*）
+community_discovery_sources:
+  x_accounts:
+    - handle: karpathy
+      tier: S
+      tags: [coding-agent, ai-engineering]
+      mode: opinion_signal
+
+    - handle: SimonW
+      tier: S
+      tags: [llm-tools, security, agents]
+      mode: technical_signal
+
+    - handle: swyx
+      tier: A
+      tags: [ai-engineer, agents, devtools]
+      mode: trend_signal
+
+    # 闭源产品的 prompt/flag 差分，官方 changelog 常没有
+    - handle: ClaudeCodeLog
+      tier: A
+      tags: [claude-code, changelog, prompt-diff]
+      mode: product_signal
+
+  hacker_news:
+    api: https://hn.algolia.com/api/v1/search_by_date
+    keywords: [Claude Code, Codex, Cursor, OpenCode, Hermes Agent, OpenClaw, CodeGraph, coding agents, agent harness, context engineering, multi-agent, self-evolving, AI for science]
+
+# 社区反馈：不是每日源，也不维护账号/subreddit 名单
+# 对任意候选（paper/github/official/社区发现…）用候选标题与关键词，在下列平台按需搜索
+community_feedback_platforms:
+  - x
+  - hacker_news
+  - reddit
+  # product_hunt：仅当候选明显是新产品上架时再搜
+
+# 学术研究：默认只扫 arXiv；HF Papers / Papers With Code 不默认扫（多为 arXiv 社区层）
+# Benchmark 并入本类，不单独成源类型
+research_sources:
+  arxiv_categories: [cs.AI, cs.CL, cs.SE, cs.MA, cs.LG]
+  urls:
+    - https://arxiv.org/list/cs.AI/recent
+    - https://arxiv.org/list/cs.CL/recent
+    - https://arxiv.org/list/cs.SE/recent
+    - https://arxiv.org/list/cs.MA/recent
+    - https://arxiv.org/list/cs.LG/recent
+  # 论文主题以 interests.yml 的 core_topics 为准；社区突然火的论文靠 Community Trends 发现
+  benchmarks:
+    - name: SWE-bench
+      url: https://www.swebench.com/
+      tier: S
+      tags: [coding-agent, benchmark]
+
+    - name: Terminal-Bench
+      url: https://www.tbench.ai/
+      tier: S
+      tags: [terminal-agent, benchmark]
+
+    - name: GAIA Leaderboard
+      url: https://huggingface.co/spaces/gaia-benchmark/leaderboard
+      tier: A
+      tags: [general-agent, benchmark]

@@ -1,0 +1,69 @@
+institutions:
+  S:
+    - OpenAI
+    - Anthropic
+    - Google DeepMind
+    - Google Research
+    - Microsoft Research
+    - Meta FAIR
+    - Stanford
+    - UC Berkeley
+    - Berkeley
+    - CMU
+    - MIT
+    - Princeton
+    - UIUC
+    - Tsinghua
+    - Peking University
+
+  A:
+    - University of Washington
+    - University of Toronto
+    - ETH Zurich
+    - EPFL
+    - Oxford
+    - Cambridge
+    - Cornell
+    - UC San Diego
+    - NYU
+    - Shanghai AI Lab
+
+authors:
+  S:
+    - Andrej Karpathy
+    - Percy Liang
+    - Graham Neubig
+    - Dawn Song
+    - Matei Zaharia
+    - Ion Stoica
+    - Simon Willison
+    - Swyx
+
+repos:
+  S:
+    - openai/codex
+    - anomalyco/opencode
+    - colbymchenry/codegraph
+    - NousResearch/hermes-agent
+    - openclaw/openclaw
+
+  A: []
+
+source_tiers:
+  S:
+    meaning: primary source or high-trust technical signal
+    base_authority: 90
+
+  A:
+    meaning: reliable ecosystem source
+    base_authority: 75
+
+  B:
+    meaning: useful but needs verification
+    base_authority: 60
+
+community_source_defaults:
+  x: 45
+  hn: 55
+  reddit: 45
+  product_hunt: 45

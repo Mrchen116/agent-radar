@@ -1,0 +1,54 @@
+daily:
+  max_items: 20
+  top5_max: 5
+  language: zh-CN
+  timezone: Asia/Singapore
+  sections:
+    - 今日结论
+    - 今日 Top 5
+    - 官方产品更新
+    - 文章
+    - 社区热议，但需要验证
+    - 论文与研究
+    - 工程可借鉴
+    - 风险与反例
+    - 今日新增长期沉淀
+    - 待跟踪
+    - Source Health
+
+raw:
+  directory_pattern: agent-radar/inbox/raw/YYYY-MM-DD
+  files:
+    - official.jsonl
+    - articles.jsonl
+    - github.jsonl
+    - papers.jsonl
+    - benchmarks.jsonl
+    - community.jsonl
+    - web_search.jsonl
+
+knowledge_base:
+  update_topic_when:
+    - decision == top5
+    - same_theme_repeated
+    - actionability >= 80
+
+  update_entity_when:
+    - entity_is_core_watchlist
+    - decision == top5
+    - official_update == true
+    - paper_priority == read_now
+
+fact_policy:
+  require_primary_source_for_fact: true
+  community_must_be_labeled: true
+  never_write_unverified_as_fact: true
+
+console_output:
+  include:
+    - top5_titles
+    - daily_report_path
+    - updated_topic_entity_files
+    - failed_sources
+    - manual_attention_items
+  max_manual_attention_items: 3

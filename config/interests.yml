@@ -1,0 +1,104 @@
+# 兴趣主题：用于相关性打分与论文/信号筛选。具体产品/repo/URL 在 sources.yml。
+core_topics:
+  coding-agent:
+    weight: 1.00
+    keywords:
+      - coding agent
+      - SWE agent
+      - software engineering agent
+      - repo-level coding
+      - Claude Code
+      - Codex
+      - OpenAI Codex
+      - Cursor agent
+      - OpenCode
+      - Hermes Agent
+      - OpenClaw
+      - CodeGraph
+
+  agent-harness:
+    weight: 1.00
+    keywords:
+      - agent harness
+      - harness
+      - orchestrator
+      - runtime
+      - planner
+      - verifier
+      - reviewer
+      - trace
+      - log
+      - replay
+      - task decomposition
+
+  memory-context:
+    weight: 0.95
+    keywords:
+      - memory
+      - long-term memory
+      - episodic memory
+      - project memory
+      - context engineering
+      - context compaction
+      - context file
+      - AGENTS.md
+      - RAG memory
+      - retrieval
+
+  loop-engineering:
+    weight: 0.95
+    keywords:
+      - loop engineering
+      - agent loop
+      - tool loop
+      - feedback loop
+      - outer loop
+      - inner loop
+      - control loop
+      - observe-act
+      - ReAct
+      - trajectory
+
+  multi-agent:
+    weight: 0.90
+    keywords:
+      - multi-agent
+      - multi agent
+      - subagent
+      - agent team
+      - handoff
+      - delegation
+      - swarm
+
+  self-evolution:
+    weight: 0.90
+    keywords:
+      - self-evolving
+      - self-evolution
+      - self-improving
+      - self-improvement
+      - autonomous skill creation
+      - skill learning
+      - continual learning agent
+      - 自进化
+
+  ai-for-research:
+    weight: 0.85
+    keywords:
+      - AI for research
+      - research agent
+      - AI scientist
+      - literature review agent
+      - hypothesis generation
+      - scientific research agent
+
+  ai-for-science:
+    weight: 0.85
+    keywords:
+      - AI for science
+      - scientific discovery
+      - lab automation
+      - scientific agent
+      - chemistry agent
+      - biology agent
+      - materials discovery
